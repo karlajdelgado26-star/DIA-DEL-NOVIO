@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Día del Novio</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Fondo animado */
+    body {
+      background: linear-gradient(-45deg, #0f0f0f, #1a1a1a, #0c2c0c, #1a1a1a);
+      background-size: 400% 400%;
+      animation: fondoAnimado 12s ease infinite;
+    }
+    @keyframes fondoAnimado {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* PORTADA */
+    #portada {
+      height: 100vh;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+      padding-top: 60px;
+      position: relative;
+    }
+    #portada img {
+      max-width: 250px;
+      margin-bottom: 40px;
+      animation: bounceIn 2s ease;
+    }
+    #portada h1 {
+      font-size: 3em;
+      color: limegreen;
+      margin-bottom: 10px;
+    }
+    #portada p {
+      font-size: 1.2em;
+      margin-bottom: 20px;
+    }
+    #portada button {
+      background: limegreen;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1em;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #portada button:hover {
+      background: white;
+      color: black;
+    }
+
+    /* SECCIONES */
+    section {
+      display: none;
+      min-height: 100vh;
+      padding: 50px 20px;
+      text-align: center;
+      color: white;
+      position: relative;
+      animation: fadeIn 1s ease;
+    }
+    section h2 {
+      color: rgb(255, 255, 255);  
+      margin-bottom: 20px;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    /* CARTA */
+    .carta {
+      max-width: 600px;
+      margin: 20px auto;
+      font-size: 1.2em;
+      line-height: 1.6em;
+      background: rgb(193, 193, 193);
+      color: black;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    /* CARRUSEL */
+    .carrusel {
+      margin: 30px auto;
+      max-width: 600px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+    .carrusel img {
+      width: 100%;
+      display: none;
+    }
+    .carrusel img.active {
+      display: block;
+      animation: fade 1s;
+    }
+    @keyframes fade {
+      from {opacity: 0.4;}
+      to {opacity: 1;}
+    }
+
+    /* BOTÓN SIGUIENTE */
+    .siguiente {
+      margin-top: 30px;
+      background: limegreen;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1em;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .siguiente:hover {
+      background: white;
+      color: black;
+    }
+
+    /* Animación CR7 */
+    @keyframes bounceIn {
+      0% {transform: scale(0.5);}
+      60% {transform: scale(1.1);}
+      100% {transform: scale(1);}
+    }
+
+    /* Balón */
+    .balon {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 80px;
+      animation: bounce 3s infinite;
+      z-index: 1000;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Corazones flotando */
+    .corazones::before, .corazones::after {
+      content: "🤍";
+      position: fixed;
+      font-size: 25px;
+      animation: flotar 10s infinite linear;
+    }
+    .corazones::before { left: 20%; animation-delay: 0s; }
+    .corazones::after { left: 70%; animation-delay: 5s; }
+    @keyframes flotar {
+      0% { bottom: -10%; opacity: 0; }
+      20% { opacity: 1; }
+      100% { bottom: 110%; opacity: 0; }
+    }
+
+    /* Texto final */
+    .texto-final {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: aparecer 2s ease forwards;
+      animation-delay: 1s;
+    }
+    @keyframes aparecer {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Estilo especial solo para la última sección */
+    .centrado {
+      display: flex !important;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    /* Botón música */
+    #musicaBtn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: limegreen;
+      border: none;
+      padding: 10px 15px;
+      font-size: 1.2em;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 2000;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Corazones flotando -->
+  <div class="corazones"></div>
+
+  <!-- PORTADA -->
+  <section id="portada" style="display:flex;">
+    <img src="IMG/4.png" alt="CR7">
+    <h1> Feliz Día del Novio  </h1>
+    <p>Eres mi CR7, mi gol más especial</p>
+    <button onclick="mostrarSeccion(1)">Descubre tu sorpresa</button>
+  </section>
+
+  <!-- SECCIÓN 1: CARTA -->
+  <section id="seccion1">
+    <h2>Mi pequeña carta 💌</h2>
+     <div class="carta">
+      Amor, aunque la distancia nos separe, quiero que sepas que eres lo mejor que me ha pasado.  
+      Cada día contigo es un regalo y mi corazón siempre late por ti. ¡Gracias por ser mi compañero, mi sonrisa y mi fuerza! <br><br>
+      Eres esa persona que me llena de paz y alegría, quien transforma mis días grises en momentos de luz.  
+      Contigo descubrí lo que significa amar de verdad, porque tu amor me hace sentir segura, completa y feliz. <br><br>
+      No hay instante en que no te piense, ni noche en la que no agradezca a Dios por tenerte en mi vida.  
+      Eres mi razón para sonreír, mi apoyo en los momentos difíciles y mi motivación para seguir adelante. <br><br>
+      Hoy quiero recordarte cuánto te amo, lo importante que eres para mí y lo orgullosa que estoy de nuestro amor.  
+      No importa la distancia ni los obstáculos, porque mi corazón siempre estará contigo. Tú eres mi todo, mi presente y mi futuro 🤍✨
+    </div>
+    <button class="siguiente" onclick="mostrarSeccion(2)">➡ Ver Recuerdos</button>
+  </section>
+
+  <!-- SECCIÓN 2: CARRUSEL -->
+  <section id="seccion2">
+    <h2>Nuestros recuerdos 📸</h2>
+    <div class="carrusel">
+      <img src="IMG/1.jpeg" class="active" loading="lazy">
+      <img src="IMG/2.jpeg" loading="lazy">
+      <img src="IMG/3.jpeg" loading="lazy">
+      <img src="IMG/5.jpeg" loading="lazy">
+      <img src="IMG/6.jpeg" loading="lazy">
+    </div>
+    <button class="siguiente" onclick="mostrarSeccion(3)">➡ Mensaje final</button>
+  </section>
+
+  <!-- SECCIÓN 3: MENSAJE FINAL -->
+  <section id="seccion3">
+    <div class="texto-final">
+      <h2>Siempre tú y yo 🤍✨</h2>
+      <p style="font-size:1.4em; margin-bottom:20px;">
+        Nuestro amor es mi regalo más grande y mi mayor felicidad 💕  
+      </p>
+      <a href="https://youtu.be/TYrcdhots80?si=Givj2b1cym97wETH" target="_blank" 
+         style="color: limegreen; font-size:1.2em; text-decoration:none;">
+        🎶 Escuchar "A donde vamos" de Morat
+      </a>
+    </div>
+  </section>
+
+  <!-- Balón -->
+  <img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Soccerball.svg" class="balon">
+
+ 
+
+  <script>
+    // Función para mostrar secciones
+    function mostrarSeccion(n) {
+      document.querySelectorAll("section").forEach(sec => {
+        sec.style.display = "none";
+        sec.classList.remove("centrado"); // quitar centrado en todas
+      });
+
+      if(n === 0) {
+        document.getElementById("portada").style.display = "flex";
+      } else {
+        const seccion = document.getElementById("seccion"+n);
+        seccion.style.display = "block";
+        if(n === 3) seccion.classList.add("centrado"); // solo centra la última
+      }
+    }
+
+    // Carrusel automático
+    let index = 0;
+    const imagenes = document.querySelectorAll(".carrusel img");
+    function mostrarCarrusel() {
+      imagenes.forEach(img => img.classList.remove("active"));
+      index = (index + 1) % imagenes.length;
+      imagenes[index].classList.add("active");
+    }
+    setInterval(mostrarCarrusel, 3000);
+
+   
+  </script>
+
+</body>
+</html>
